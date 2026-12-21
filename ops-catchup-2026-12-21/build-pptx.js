@@ -27,7 +27,7 @@ const HEX = {
 const THEME = {
   name: "llaollao Ops",
   headFontFace: "Arial",
-  bodyFontFace: "Calibri",
+  bodyFontFace: "Arial",
   colors: {
     dk1: HEX.ink, lt1: HEX.white, dk2: HEX.green, lt2: HEX.cream,
     accent1: HEX.lime, accent2: HEX.green, accent3: HEX.red, accent4: HEX.amber,
@@ -168,7 +168,7 @@ const th = (t, o = {}) => ({ text: t, options: { bold: true, color: C.background
     ["Nu Sentral", "5", "2", "3", "1 senior crew + 2 FT crew"],
     ["IPC", "4", "1", "3", "1 staff running the outlet"],
     ["Main Place", "5", "2", "3", "—"],
-    ["AEON Cheras Selatan", "4 FT", "3", "2", "2 resign early Jan; new SM joins 5 Jan"],
+    ["AEON Cheras Selatan", "4 FT", "3", "2", "2 resign early Jan; new SM starts 5 Jan"],
   ];
   const cRows = [[th("Outlet"), th("Manpower", { align: "center" }), th("Current", { align: "center" }), th("Need", { align: "center" }), th("Remark")]];
   crit.forEach((r, i) => {
@@ -181,7 +181,7 @@ const th = (t, o = {}) => ({ text: t, options: { bold: true, color: C.background
       { text: r[4], options: { fill, color: C.accent5 } },
     ]);
   });
-  s.addTable(cRows, { objectName: "Critical table", x: M, y: 1.6, w: W - 2 * M, colW: [3.0, 1.6, 1.8, 1.3, 4.433],
+  s.addTable(cRows, { objectName: "Critical table", x: M, y: 1.6, w: W - 2 * M, colW: [2.9, 1.75, 1.6, 1.1, 4.783],
     rowH: 0.78, fontFace: THEME.bodyFontFace, fontSize: 18, color: C.text1, valign: "middle", margin: [0, 0.15, 0, 0.15],
     border: { type: "solid", pt: 0.75, color: HEX.line } });
   txt(s, "Critical total", [
