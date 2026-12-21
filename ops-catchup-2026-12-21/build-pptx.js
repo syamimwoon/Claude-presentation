@@ -38,7 +38,7 @@ const THEME = {
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE"; // 13.333 x 7.5
 pres.title = "Operations Catchup Meeting";
-pres.author = "Senior Area Manager";
+pres.author = "District Manager";
 pres.company = "llaollao Malaysia";
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
 const C = pres.SchemeColor;
@@ -96,7 +96,6 @@ const th = (t, o = {}) => ({ text: t, options: { bold: true, color: C.background
     alert: await icon(Fi.FiAlertTriangle, HEX.red),
     minus: await icon(Fi.FiAlertCircle, HEX.amber),
     check: await icon(Fi.FiCheckCircle, HEX.green),
-    award: await icon(Fi.FiAward, HEX.green),
     folder: await icon(Fi.FiFolder, HEX.green),
     arrow: await icon(Fi.FiArrowRight, HEX.muted),
   };
@@ -105,7 +104,7 @@ const th = (t, o = {}) => ({ text: t, options: { bold: true, color: C.background
   pres.addSection({ title: "Opening" });
   let s = pres.addSlide({ masterName: "TITLE_DARK", sectionTitle: "Opening" });
   s.addText("Operations Catchup Meeting", { placeholder: "title" });
-  s.addText("21 December 2026  ·  Senior Area Manager", { placeholder: "body" });
+  s.addText("21 December 2026  ·  District Manager", { placeholder: "body" });
   txt(s, "Brand", "llaollao Malaysia", { x: M + 0.2, y: 1.55, w: 6, h: 0.5, fontSize: 20, bold: true, color: C.accent1, fontFace: THEME.bodyFontFace });
   s.addShape(pres.shapes.OVAL, { objectName: "Motif", x: 9.9, y: 1.2, w: 4.6, h: 4.6, fill: { color: C.accent1, transparency: 82 }, line: { color: C.accent1, transparency: 82 } });
   s.addShape(pres.shapes.OVAL, { objectName: "Motif small", x: 11.2, y: 4.8, w: 2.2, h: 2.2, fill: { color: C.accent1, transparency: 65 }, line: { color: C.accent1, transparency: 65 } });
@@ -117,7 +116,7 @@ const th = (t, o = {}) => ({ text: t, options: { bold: true, color: C.background
   const agenda = [
     ["Manpower status update", "36 heads short across 17 outlets", ic.users],
     ["One Utama high inventory adjustment", "Weekly count check, week 2", ic.box],
-    ["Documentation preparation", "Halal certificate and OPS/SOP file", ic.file],
+    ["Documentation preparation", "Halal file and OPS/SOP file", ic.file],
   ];
   const aw = (W - 2 * M - 2 * 0.4) / 3;
   agenda.forEach(([t, sub, img], i) => {
@@ -285,7 +284,7 @@ const th = (t, o = {}) => ({ text: t, options: { bold: true, color: C.background
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Documentation" });
   s.addText("Documentation preparation", { placeholder: "title" });
   const docs = [
-    ["Halal certificate", "Collect from ACH", "During the Ops meeting", ic.award],
+    ["Halal file", "Collect from ACH", "During the Ops meeting", ic.file],
     ["OPS/SOP file", "Finalize the file", "Before 1 January 2027", ic.folder],
   ];
   const dw = (W - 2 * M - 0.4) / 2;
@@ -298,21 +297,7 @@ const th = (t, o = {}) => ({ text: t, options: { bold: true, color: C.background
     card(s, `Doc when bg ${i + 1}`, x + 0.5, y + 3.5, dw - 1, 0.7, C.accent1);
     txt(s, `Doc when ${i + 1}`, when, { x: x + 0.75, y: y + 3.5, w: dw - 1.5, h: 0.7, fontSize: 18, bold: true, color: C.text2, valign: "middle" });
   });
-  s.addNotes("Two documents. We collect the halal certificate from ACH at the Ops meeting. The OPS/SOP file must be final before 1 January 2027.");
-
-  // ===== 9. Action items =====
-  pres.addSection({ title: "Actions" });
-  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Actions" });
-  s.addText("Action items", { placeholder: "title" });
-  const aRows = [[th("Action"), th("Owner"), th("Deadline")]];
-  for (let i = 0; i < 7; i++) {
-    const fill = { color: i % 2 ? C.background2 : C.background1 };
-    aRows.push([{ text: "", options: { fill } }, { text: "", options: { fill } }, { text: "", options: { fill } }]);
-  }
-  s.addTable(aRows, { objectName: "Action table", x: M, y: 1.5, w: W - 2 * M, colW: [7.333, 2.4, 2.4],
-    rowH: [0.6, 0.62, 0.62, 0.62, 0.62, 0.62, 0.62, 0.62], fontFace: THEME.bodyFontFace, fontSize: 18, color: C.text1, valign: "middle",
-    margin: [0, 0.15, 0, 0.15], border: { type: "solid", pt: 0.75, color: HEX.line } });
-  s.addNotes("Fill in during the meeting: one row per action, one owner, one date.");
+  s.addNotes("Two documents. We collect the Halal file from ACH at the Ops meeting. The OPS/SOP file must be final before 1 January 2027.");
 
   const out = path.join(__dirname, "ops-catchup-2026-12-21.pptx");
   await pres.writeFile({ fileName: out });

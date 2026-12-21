@@ -289,12 +289,6 @@ td.w { color: var(--red); }
 .docs .when { margin-top: auto; background: var(--lime); color: var(--green); font: 700 34px var(--font-body); padding: 24px 32px; border-radius: 16px; }
 
 /* ===========================================
-   9. ACTIONS
-   =========================================== */
-.act th, .act td { height: 88px; font-size: 30px; }
-.act td[contenteditable]:focus { outline: 3px solid var(--lime); outline-offset: -3px; }
-
-/* ===========================================
    CHROME (outside slide design)
    =========================================== */
 .progress { position: fixed; left: 0; bottom: 0; height: 4px; background: var(--lime); transition: width .4s var(--ease-out-expo); z-index: 1000; }
@@ -315,7 +309,6 @@ body.editing [data-edit] { outline: 2px dashed rgba(169,210,48,.8); outline-offs
   <symbol id="i-minus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
-  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><path d="M8.21 13.89 7 23l5-3 5 3-1.21-9.12"/></symbol>
   <symbol id="i-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
 </svg>
 
@@ -328,7 +321,7 @@ body.editing [data-edit] { outline: 2px dashed rgba(169,210,48,.8); outline-offs
   <div class="frame">
     <p class="brand reveal" data-edit>llaollao Malaysia</p>
     <h1 class="reveal" data-edit>Operations Catchup Meeting</h1>
-    <p class="meta reveal" data-edit>21 December 2026 &nbsp;·&nbsp; Senior Area Manager</p>
+    <p class="meta reveal" data-edit>21 December 2026 &nbsp;·&nbsp; District Manager</p>
   </div>
   <!-- Notes: Three items today: manpower, the One Utama inventory adjustment check, and the documents due before New Year. -->
 </section>
@@ -340,7 +333,7 @@ body.editing [data-edit] { outline: 2px dashed rgba(169,210,48,.8); outline-offs
     <div class="agenda">
       <div class="card reveal"><div class="top"><span class="dot">1</span><svg class="ico"><use href="#i-users"/></svg></div><h3 data-edit>Manpower status update</h3><p data-edit>36 heads short across 17 outlets</p></div>
       <div class="card reveal"><div class="top"><span class="dot">2</span><svg class="ico"><use href="#i-box"/></svg></div><h3 data-edit>One Utama high inventory adjustment</h3><p data-edit>Weekly count check, week 2</p></div>
-      <div class="card reveal"><div class="top"><span class="dot">3</span><svg class="ico"><use href="#i-file"/></svg></div><h3 data-edit>Documentation preparation</h3><p data-edit>Halal certificate and OPS/SOP file</p></div>
+      <div class="card reveal"><div class="top"><span class="dot">3</span><svg class="ico"><use href="#i-file"/></svg></div><h3 data-edit>Documentation preparation</h3><p data-edit>Halal file and OPS/SOP file</p></div>
     </div>
   </div>
   <div class="foot"><span>llaollao Malaysia · Operations Catchup · 21 Dec 2026</span><span>2</span></div>
@@ -449,23 +442,11 @@ body.editing [data-edit] { outline: 2px dashed rgba(169,210,48,.8); outline-offs
   <div class="frame">
     <h2 data-edit>Documentation preparation</h2>
     <div class="docs">
-      <div class="card reveal"><svg class="ico"><use href="#i-award"/></svg><h3>Halal certificate</h3><p data-edit>Collect from ACH</p><div class="when" data-edit>During the Ops meeting</div></div>
+      <div class="card reveal"><svg class="ico"><use href="#i-file"/></svg><h3>Halal file</h3><p data-edit>Collect from ACH</p><div class="when" data-edit>During the Ops meeting</div></div>
       <div class="card reveal"><svg class="ico"><use href="#i-folder"/></svg><h3>OPS/SOP file</h3><p data-edit>Finalize the file</p><div class="when" data-edit>Before 1 January 2027</div></div>
     </div>
   </div>
   <div class="foot"><span>llaollao Malaysia · Operations Catchup · 21 Dec 2026</span><span>8</span></div>
-</section>
-
-<!-- ===== 9. ACTION ITEMS (cells are typeable live) ===== -->
-<section class="slide act" aria-label="Action items">
-  <div class="frame">
-    <h2 data-edit>Action items</h2>
-    <table class="reveal">
-      <thead><tr><th style="width:60%">Action</th><th>Owner</th><th>Deadline</th></tr></thead>
-      <tbody id="actRows"></tbody>
-    </table>
-  </div>
-  <div class="foot"><span>llaollao Malaysia · Operations Catchup · 21 Dec 2026</span><span>9</span></div>
 </section>
 
 </main>
@@ -475,29 +456,6 @@ body.editing [data-edit] { outline: 2px dashed rgba(169,210,48,.8); outline-offs
 <button class="edit-toggle" id="editToggle" title="Edit mode (E)">Edit</button>
 
 <script>
-/* ===========================================
-   ACTION TABLE: 7 blank rows, typeable, saved to localStorage
-   =========================================== */
-const KEY = 'llao-ops-1221-actions';
-const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
-const body = document.getElementById('actRows');
-for (let r = 0; r < 7; r++) {
-  const tr = document.createElement('tr');
-  for (let c = 0; c < 3; c++) {
-    const td = document.createElement('td');
-    td.contentEditable = 'true';
-    td.setAttribute('aria-label', ['Action', 'Owner', 'Deadline'][c] + ' row ' + (r + 1));
-    td.textContent = (saved[r] || [])[c] || '';
-    td.addEventListener('input', persist);
-    tr.appendChild(td);
-  }
-  body.appendChild(tr);
-}
-function persist() {
-  const rows = [...body.rows].map(tr => [...tr.cells].map(td => td.textContent));
-  localStorage.setItem(KEY, JSON.stringify(rows));
-}
-
 /* ===========================================
    SLIDE CONTROLLER: scale, keys, wheel, swipe
    =========================================== */
